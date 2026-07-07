@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cPhone · Un paso más cerca de vivir al máximo</title>
+  <meta name="description" content="cPhone de cirOS: diseño atemporal y la tecnología más avanzada. Explorá el modelo 3D y comprá hoy.">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Web component del modelo 3D: <model-viewer> de Google (Opción B de la consigna) -->
+  <script src="cphone-inline-data.js"></script>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <style>
+    :root {
+      --ink:#09090b; --ink-2:#131316; --paper:#f4f2ec; --snow:#ffffff;
+      --text:#18181b; --muted:#71717a; --muted-d:rgba(255,255,255,.64);
+      --line-d:rgba(255,255,255,.10); --line-l:rgba(0,0,0,.10);
+      --amber:#f5a623; --coral:#f2542d;
+      --grad:linear-gradient(98deg,#f5a623 0%,#f2542d 100%);
+      --display:'Bricolage Grotesque',system-ui,sans-serif;
+      --body:'Inter',system-ui,sans-serif;
+      --maxw:1120px; --pad:clamp(20px,5vw,64px); --radius:18px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:var(--body); color:var(--text); background:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+    h1,h2,h3 { font-family:var(--display); font-weight:700; line-height:1.05; letter-spacing:-.03em; }
+    a { color:inherit; text-decoration:none; }
+    ul,dl { list-style:none; }
+    html { scroll-behavior:smooth; }
+    :is(.features,.specs,.testimonials,.showcase,.cta){ scroll-margin-top:80px; }
+
+    .eyebrow { display:inline-block; font-family:var(--body); font-size:.78rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); }
+    .eyebrow--dark { color:var(--coral); }
+
+    /* NAV */
+    .nav { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px var(--pad); background:rgba(9,9,11,.55); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-bottom:1px solid var(--line-d); }
+    .nav__brand { font-family:var(--display); font-weight:800; font-size:1.4rem; letter-spacing:-.04em; color:var(--snow); display:flex; align-items:baseline; }
+    .nav__logo { display:inline-grid; place-items:center; width:1.5em; height:1.5em; margin-right:.05em; border-radius:8px; background:var(--grad); color:var(--ink); font-size:.8em; transform:translateY(.08em); }
+    .nav__links { display:flex; align-items:center; gap:clamp(14px,3vw,34px); font-size:.95rem; font-weight:500; }
+    .nav__links a { color:var(--muted-d); transition:color .2s ease; }
+    .nav__links a:hover { color:var(--snow); }
+    .nav__cta { padding:9px 18px; border-radius:999px; background:var(--snow); color:var(--ink)!important; font-weight:600; }
+    .nav__cta:hover { background:var(--amber); }
+
+    /* HERO */
+    .hero { position:relative; isolation:isolate; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:clamp(24px,5vh,56px); padding:clamp(40px,8vh,96px) var(--pad) clamp(48px,8vh,88px); background:var(--ink); color:var(--snow); text-align:center; }
+    .hero::before,.hero::after { content:""; position:absolute; z-index:-1; width:60vw; max-width:720px; aspect-ratio:1; border-radius:50%; filter:blur(20px); pointer-events:none; }
+    .hero::before { top:-8%; right:-10%; background:radial-gradient(circle,rgba(245,166,35,.20),transparent 62%); }
+    .hero::after { bottom:-12%; left:-12%; background:radial-gradient(circle,rgba(242,84,45,.16),transparent 62%); }
+    .hero__intro { max-width:18ch; }
+    .hero__title { margin-top:14px; font-size:clamp(2.6rem,8.5vw,6rem); font-weight:800; }
+    .hero__title em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+    .stage { position:relative; width:100%; max-width:980px; height:clamp(360px,64vh,720px); display:grid; place-items:center; }
+    .stage__glow { position:absolute; inset:6% 12%; z-index:0; background:radial-gradient(50% 45% at 50% 50%,rgba(245,166,35,.22),transparent 70%); filter:blur(30px); pointer-events:none; }
+    .stage__model { position:relative; z-index:1; display:block; width:100%; height:100%; }
+    model-viewer { background-color:transparent; --poster-color:transparent; --progress-bar-color:var(--coral); }
+    model-viewer::part(default-progress-bar){ height:3px; }
+    .stage__hint { position:absolute; bottom:4px; z-index:2; font-size:.8rem; letter-spacing:.04em; color:var(--muted-d); pointer-events:none; }
+
+    .hero__foot { width:100%; max-width:560px; display:flex; flex-direction:column; align-items:center; gap:22px; }
+    .hero__value { font-size:clamp(1rem,1.6vw,1.15rem); color:var(--muted-d); }
+
+    /* Botones */
+    .hero__actions,.cta__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 26px; border-radius:999px; font-family:var(--body); font-weight:600; font-size:1rem; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,background .2s ease; }
+    .btn--lg { padding:16px 34px; font-size:1.05rem; }
+    .btn--primary { background:var(--grad); color:var(--ink); box-shadow:0 10px 30px -12px rgba(242,84,45,.7); }
+    .btn--primary:hover { transform:translateY(-2px); box-shadow:0 16px 36px -12px rgba(242,84,45,.85); }
+    .btn--ghost { background:transparent; color:var(--snow); border:1px solid var(--line-d); }
+    .btn--ghost:hover { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.3); }
+
+    /* BENEFICIOS */
+    .features { background:var(--paper); color:var(--text); padding:clamp(64px,10vw,120px) var(--pad); }
+    .section__head { max-width:var(--maxw); margin:0 auto clamp(36px,5vw,60px); }
+    .section__title { margin-top:14px; font-size:clamp(2rem,4.6vw,3.4rem); max-width:16ch; }
+    .grid { max-width:var(--maxw); margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .card { background:var(--snow); border:1px solid var(--line-l); border-radius:var(--radius); padding:28px 24px; transition:transform .2s ease,box-shadow .2s ease; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 18px 40px -22px rgba(0,0,0,.35); }
+    .card__icon { display:inline-grid; place-items:center; width:48px; height:48px; margin-bottom:18px; border-radius:12px; background:var(--grad); color:var(--ink); font-size:1.4rem; }
+    .card h3 { font-size:1.25rem; margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:.96rem; line-height:1.55; }
+
+    /* ESPECIFICACIONES */
+    .specs { background:radial-gradient(circle at top,rgba(245,166,35,.12),transparent 32%),var(--ink); color:var(--snow); padding:clamp(64px,10vw,120px) var(--pad); }
+    .section__title--light { color:var(--snow); }
+    .specs .section__head { margin-bottom:clamp(28px,4vw,44px); }
+    .specs__grid { max-width:var(--maxw); margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .specs__card { padding:24px; border:1px solid var(--line-d); border-radius:var(--radius); background:rgba(255,255,255,.03); box-shadow:inset 0 1px 0 rgba(255,255,255,.04); }
+    .specs__card strong { display:block; margin-bottom:10px; font-family:var(--display); font-size:clamp(1.4rem,3vw,2rem); letter-spacing:-.03em; }
+    .specs__card span { color:var(--muted-d); font-size:.95rem; line-height:1.6; }
+
+    /* TESTIMONIOS */
+    .testimonials { background:var(--paper); color:var(--text); padding:clamp(64px,10vw,120px) var(--pad); }
+    .testimonials__grid { max-width:var(--maxw); margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .quote { padding:26px 24px; border-radius:var(--radius); border:1px solid var(--line-l); background:var(--snow); box-shadow:0 16px 40px -26px rgba(0,0,0,.2); }
+    .quote p { color:#3f3f46; font-size:1rem; line-height:1.7; }
+    .quote strong { display:inline-block; margin-top:16px; font-size:.92rem; color:var(--coral); }
+
+    /* SHOWCASE */
+    .showcase { background:var(--ink-2); color:var(--snow); padding:clamp(72px,11vw,140px) var(--pad); text-align:center; }
+    .showcase__inner { max-width:760px; margin:0 auto; }
+    .showcase__title { margin-top:16px; font-size:clamp(2.1rem,5vw,3.6rem); }
+    .showcase__text { margin:22px auto 0; max-width:56ch; color:var(--muted-d); font-size:clamp(1rem,1.6vw,1.15rem); }
+    .stats { margin-top:clamp(36px,5vw,56px); display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(28px,6vw,72px); }
+    .stats__item dt { font-family:var(--display); font-weight:800; font-size:clamp(2.2rem,5vw,3rem); letter-spacing:-.03em; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .stats__item dd { margin-top:4px; font-size:.9rem; letter-spacing:.04em; color:var(--muted-d); }
+
+    /* CTA */
+    .cta { position:relative; isolation:isolate; overflow:hidden; background:var(--ink); color:var(--snow); padding:clamp(80px,12vw,150px) var(--pad); text-align:center; }
+    .cta__glow { position:absolute; z-index:-1; inset:auto 0 -40% 0; height:80%; background:radial-gradient(50% 80% at 50% 100%,rgba(242,84,45,.30),transparent 70%); filter:blur(24px); pointer-events:none; }
+    .cta__inner { max-width:680px; margin:0 auto; }
+    .cta__title { margin-top:16px; font-size:clamp(2.2rem,5.5vw,4rem); }
+    .cta__price { margin:18px 0 30px; font-size:1.1rem; color:var(--muted-d); }
+    .cta__price strong { color:var(--snow); font-weight:700; }
+
+    /* FOOTER */
+    .footer { background:var(--ink); color:var(--muted-d); border-top:1px solid var(--line-d); padding:40px var(--pad); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+    .footer__brand { font-family:var(--display); font-weight:800; font-size:1.2rem; color:var(--snow); display:flex; align-items:baseline; }
+    .footer__links { display:flex; gap:24px; font-size:.92rem; }
+    .footer__links a:hover { color:var(--snow); }
+    .footer__copy { font-size:.85rem; }
+
+    /* Reveal */
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.is-visible { opacity:1; transform:none; }
+
+    /* Responsive */
+    @media (max-width:900px){ .grid{ grid-template-columns:repeat(2,1fr); } .specs__grid{ grid-template-columns:repeat(2,1fr); } .testimonials__grid{ grid-template-columns:1fr; } }
+    @media (max-width:720px){
+      .nav{ padding:12px var(--pad); } .nav__links{ gap:16px; font-size:.9rem; }
+      .stage{ height:clamp(320px,56svh,480px); }
+      .footer{ flex-direction:column; text-align:center; }
+      .hero__actions,.cta__actions{ width:100%; } .btn{ flex:1 1 auto; }
+    }
+    @media (max-width:460px){
+      .grid,.specs__grid{ grid-template-columns:1fr; }
+      .nav__links a:not(.nav__cta){ display:none; }
+    }
+
+    /* Accesibilidad */
+    .btn:focus-visible,.nav a:focus-visible,.footer a:focus-visible { outline:2px solid var(--amber); outline-offset:3px; border-radius:6px; }
+    @media (prefers-reduced-motion:reduce){
+      html{ scroll-behavior:auto; }
+      .reveal{ opacity:1; transform:none; transition:none; }
+      .btn,.card{ transition:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#top" class="nav__brand" aria-label="cPhone, inicio"><span class="nav__logo">c</span>Phone</a>
+    <nav class="nav__links" aria-label="Navegación principal">
+      <a href="#beneficios">Beneficios</a>
+      <a href="#especificaciones">Especificaciones</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#comprar" class="nav__cta">Comprar</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO + MODELO 3D -->
+    <section class="hero" aria-label="Presentación del cPhone">
+      <div class="hero__intro reveal">
+        <span class="eyebrow">Nuevo · cirOS</span>
+        <h1 class="hero__title">Un paso más cerca<br><em>de vivir al máximo.</em></h1>
+      </div>
+
+      <div class="stage">
+        <div class="stage__glow" aria-hidden="true"></div>
+        <model-viewer
+          id="phone-model"
+          class="stage__model"
+          src="assets/cphone.glb"
+          alt="Modelo 3D interactivo del cPhone"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="20deg"
+          interaction-prompt="none"
+          shadow-intensity="0.9"
+          shadow-softness="1"
+          exposure="1.05"
+          camera-orbit="-22deg 76deg auto"
+          min-camera-orbit="auto 25deg auto"
+          max-camera-orbit="auto 125deg auto"
+          loading="eager"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          touch-action="pan-y">
+        </model-viewer>
+        <p class="stage__hint" aria-hidden="true">Arrastrá para girar · tocá el ícono de AR para verlo en tu espacio</p>
+      </div>
+
+      <div class="hero__foot reveal">
+        <p class="hero__value">Diseño atemporal y la tecnología más avanzada, en la palma de tu mano. Tomalo, giralo y exploralo en 3D antes de comprarlo.</p>
+        <div class="hero__actions">
+          <a href="#comprar" class="btn btn--primary">Comprar ahora</a>
+          <a href="#beneficios" class="btn btn--ghost">Ver beneficios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios" class="features" aria-labelledby="features-title">
+      <div class="section__head reveal">
+        <span class="eyebrow eyebrow--dark">Beneficios</span>
+        <h2 id="features-title" class="section__title">Todo lo que esperás. Y lo que no.</h2>
+      </div>
+      <ul class="grid">
+        <li class="card reveal"><span class="card__icon" aria-hidden="true">◇</span><h3>Diseño innovador</h3><p>Vidrio cerámico y aluminio aeroespacial en un cuerpo que se siente tan bien como se ve.</p></li>
+        <li class="card reveal"><span class="card__icon" aria-hidden="true">◎</span><h3>Cámara profesional</h3><p>Sistema de triple cámara que captura cada detalle, de día y de noche.</p></li>
+        <li class="card reveal"><span class="card__icon" aria-hidden="true">⌁</span><h3>Batería todo el día</h3><p>Hasta 28 horas de reproducción y carga rápida que te devuelve horas en minutos.</p></li>
+        <li class="card reveal"><span class="card__icon" aria-hidden="true">⚡</span><h3>Chip cMax</h3><p>El procesador más rápido que creamos. Fluidez extrema en todo lo que hagas.</p></li>
+      </ul>
+    </section>
+
+    <!-- ESPECIFICACIONES -->
+    <section id="especificaciones" class="specs" aria-labelledby="specs-title">
+      <div class="section__head reveal">
+        <span class="eyebrow">Especificaciones</span>
+        <h2 id="specs-title" class="section__title section__title--light">Potencia visible en cada detalle.</h2>
+      </div>
+      <ul class="specs__grid">
+        <li class="specs__card reveal"><strong>48 MP</strong><span>Cámara principal con estabilización avanzada para foto y video.</span></li>
+        <li class="specs__card reveal"><strong>cMax 3 nm</strong><span>Rendimiento ágil para gaming, edición y multitarea intensiva.</span></li>
+        <li class="specs__card reveal"><strong>5G + Wi-Fi 6E</strong><span>Conexiones rápidas y estables para trabajar o mirar contenido sin cortes.</span></li>
+        <li class="specs__card reveal"><strong>128 GB base</strong><span>Espacio desde el primer día para apps, recuerdos y proyectos.</span></li>
+      </ul>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="testimonials" aria-labelledby="testimonials-title">
+      <div class="section__head reveal">
+        <span class="eyebrow eyebrow--dark">Testimonios</span>
+        <h2 id="testimonials-title" class="section__title">Elegido por quienes viven conectados.</h2>
+      </div>
+      <ul class="testimonials__grid">
+        <li class="quote reveal"><p>"Lo giré en 3D antes de comprarlo y me convenció al instante. El acabado se ve premium en serio."</p><strong>Martina, creadora de contenido</strong></li>
+        <li class="quote reveal"><p>"La batería me acompaña todo el día y la cámara nocturna rinde muchísimo mejor de lo que esperaba."</p><strong>Lucas, productor audiovisual</strong></li>
+        <li class="quote reveal"><p>"Se siente rápido, sólido y cómodo. La experiencia de compra fue clara y directa."</p><strong>Sofía, diseñadora UX</strong></li>
+      </ul>
+    </section>
+
+    <!-- DISEÑO -->
+    <section id="diseno" class="showcase" aria-labelledby="showcase-title">
+      <div class="showcase__inner reveal">
+        <span class="eyebrow">Diseño</span>
+        <h2 id="showcase-title" class="showcase__title">Pensado para durar.<br>Hecho para deslumbrar.</h2>
+        <p class="showcase__text">En el corazón de cada cPhone combinamos las últimas tecnologías con una estética atemporal. El resultado es una experiencia a la vez práctica y extraordinaria, diseñada para acompañarte en cada momento.</p>
+        <dl class="stats">
+          <div class="stats__item"><dt>6.7"</dt><dd>Pantalla cOLED</dd></div>
+          <div class="stats__item"><dt>28 h</dt><dd>de batería</dd></div>
+          <div class="stats__item"><dt>IP68</dt><dd>resistente al agua</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="comprar" class="cta" aria-labelledby="cta-title">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="cta__inner reveal">
+        <span class="eyebrow">Llevátelo hoy</span>
+        <h2 id="cta-title" class="cta__title">Tu próximo paso empieza hoy.</h2>
+        <p class="cta__price">Desde <strong>$689</strong> · 12 cuotas sin interés</p>
+        <div class="cta__actions">
+          <a href="#top" class="btn btn--primary btn--lg">Comprar ahora</a>
+          <a href="#top" class="btn btn--ghost btn--lg">Reservar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__brand"><span class="nav__logo">c</span>Phone</div>
+    <nav class="footer__links" aria-label="Enlaces del pie de página">
+      <a href="#beneficios">Beneficios</a>
+      <a href="#especificaciones">Especificaciones</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#comprar">Comprar</a>
+    </nav>
+    <p class="footer__copy">© 2026 cirOS. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var model = document.getElementById('phone-model');
+      if (!model) return;
+      if (window.location.protocol === 'file:' && window.__CPHONE_GLB_DATA_URI) {
+        model.setAttribute('src', window.__CPHONE_GLB_DATA_URI);
+      }
+    })();
+
+    // Aparición suave de secciones al hacer scroll
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

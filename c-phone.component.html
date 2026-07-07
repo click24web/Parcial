@@ -1,0 +1,207 @@
+<!-- ============================================================
+     cPhone · Landing Page · Diseño y Programación Web I
+     Maquetación semántica (header / main / section / footer)
+     Modelo 3D central con <model-viewer>
+     ============================================================ -->
+
+<div class="page">
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <a href="#top" class="nav__brand" aria-label="cPhone, inicio">
+      <span class="nav__logo">c</span>Phone
+    </a>
+    <nav class="nav__links" aria-label="Navegación principal">
+      <a href="#beneficios">Beneficios</a>
+      <a href="#especificaciones">Especificaciones</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#comprar" class="nav__cta">Comprar</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO + MODELO 3D ===================== -->
+    <section class="hero" aria-label="Presentación del cPhone">
+
+      <div class="hero__intro reveal">
+        <span class="eyebrow">Nuevo · cirOS</span>
+        <h1 class="hero__title">
+          Un paso más cerca<br>
+          <em>de vivir al máximo.</em>
+        </h1>
+      </div>
+
+      <!-- Escenario del modelo 3D (centro de la página) -->
+      <div class="stage">
+        <div class="stage__glow" aria-hidden="true"></div>
+        <model-viewer
+          class="stage__model"
+          src="assets/cphone.glb"
+          alt="Modelo 3D interactivo del cPhone"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="0"
+          rotation-per-second="20deg"
+          interaction-prompt="none"
+          shadow-intensity="0.9"
+          shadow-softness="1"
+          exposure="1.05"
+          camera-orbit="-22deg 76deg auto"
+          min-camera-orbit="auto 25deg auto"
+          max-camera-orbit="auto 125deg auto"
+          loading="eager"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          touch-action="pan-y">
+        </model-viewer>
+        <p class="stage__hint" aria-hidden="true">Arrastrá para girar · tocá el ícono de AR para verlo en tu espacio</p>
+      </div>
+
+      <div class="hero__foot reveal">
+        <p class="hero__value">
+          Diseño atemporal y la tecnología más avanzada, en la palma de tu mano.
+          Tomalo, giralo y exploralo en 3D antes de comprarlo.
+        </p>
+        <div class="hero__actions">
+          <a href="#comprar" class="btn btn--primary">Comprar ahora</a>
+          <a href="#beneficios" class="btn btn--ghost">Ver beneficios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BENEFICIOS ===================== -->
+    <section id="beneficios" class="features" aria-labelledby="features-title">
+      <div class="section__head reveal">
+        <span class="eyebrow eyebrow--dark">Beneficios</span>
+        <h2 id="features-title" class="section__title">
+          Todo lo que esperás. Y lo que no.
+        </h2>
+      </div>
+
+      <ul class="grid">
+        <li class="card reveal">
+          <span class="card__icon" aria-hidden="true">◇</span>
+          <h3>Diseño innovador</h3>
+          <p>Vidrio cerámico y aluminio aeroespacial en un cuerpo que se siente tan bien como se ve.</p>
+        </li>
+        <li class="card reveal">
+          <span class="card__icon" aria-hidden="true">◎</span>
+          <h3>Cámara profesional</h3>
+          <p>Sistema de triple cámara que captura cada detalle, de día y de noche.</p>
+        </li>
+        <li class="card reveal">
+          <span class="card__icon" aria-hidden="true">⌁</span>
+          <h3>Batería todo el día</h3>
+          <p>Hasta 28 horas de reproducción y carga rápida que te devuelve horas en minutos.</p>
+        </li>
+        <li class="card reveal">
+          <span class="card__icon" aria-hidden="true">⚡</span>
+          <h3>Chip cMax</h3>
+          <p>El procesador más rápido que creamos. Fluidez extrema en todo lo que hagas.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== ESPECIFICACIONES ===================== -->
+    <section id="especificaciones" class="specs" aria-labelledby="specs-title">
+      <div class="section__head reveal">
+        <span class="eyebrow">Especificaciones</span>
+        <h2 id="specs-title" class="section__title section__title--light">
+          Potencia visible en cada detalle.
+        </h2>
+      </div>
+
+      <ul class="specs__grid">
+        <li class="specs__card reveal">
+          <strong>48 MP</strong>
+          <span>Cámara principal con estabilización avanzada para foto y video.</span>
+        </li>
+        <li class="specs__card reveal">
+          <strong>cMax 3 nm</strong>
+          <span>Rendimiento ágil para gaming, edición y multitarea intensiva.</span>
+        </li>
+        <li class="specs__card reveal">
+          <strong>5G + Wi-Fi 6E</strong>
+          <span>Conexiones rápidas y estables para trabajar o mirar contenido sin cortes.</span>
+        </li>
+        <li class="specs__card reveal">
+          <strong>128 GB base</strong>
+          <span>Espacio desde el primer día para apps, recuerdos y proyectos.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== TESTIMONIOS ===================== -->
+    <section id="testimonios" class="testimonials" aria-labelledby="testimonials-title">
+      <div class="section__head reveal">
+        <span class="eyebrow eyebrow--dark">Testimonios</span>
+        <h2 id="testimonials-title" class="section__title">Elegido por quienes viven conectados.</h2>
+      </div>
+
+      <ul class="testimonials__grid">
+        <li class="quote reveal">
+          <p>"Lo giré en 3D antes de comprarlo y me convenció al instante. El acabado se ve premium en serio."</p>
+          <strong>Martina, creadora de contenido</strong>
+        </li>
+        <li class="quote reveal">
+          <p>"La batería me acompaña todo el día y la cámara nocturna rinde muchísimo mejor de lo que esperaba."</p>
+          <strong>Lucas, productor audiovisual</strong>
+        </li>
+        <li class="quote reveal">
+          <p>"Se siente rápido, sólido y cómodo. La experiencia de compra fue clara y directa."</p>
+          <strong>Sofía, diseñadora UX</strong>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== DISEÑO / SHOWCASE ===================== -->
+    <section id="diseno" class="showcase" aria-labelledby="showcase-title">
+      <div class="showcase__inner reveal">
+        <span class="eyebrow">Diseño</span>
+        <h2 id="showcase-title" class="showcase__title">
+          Pensado para durar.<br>Hecho para deslumbrar.
+        </h2>
+        <p class="showcase__text">
+          En el corazón de cada cPhone combinamos las últimas tecnologías con una
+          estética atemporal. El resultado es una experiencia a la vez práctica y
+          extraordinaria, diseñada para acompañarte en cada momento.
+        </p>
+        <dl class="stats">
+          <div class="stats__item"><dt>6.7"</dt><dd>Pantalla cOLED</dd></div>
+          <div class="stats__item"><dt>28 h</dt><dd>de batería</dd></div>
+          <div class="stats__item"><dt>IP68</dt><dd>resistente al agua</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section id="comprar" class="cta" aria-labelledby="cta-title">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="cta__inner reveal">
+        <span class="eyebrow">Llevátelo hoy</span>
+        <h2 id="cta-title" class="cta__title">Tu próximo paso empieza hoy.</h2>
+        <p class="cta__price">Desde <strong>$689</strong> · 12 cuotas sin interés</p>
+        <div class="cta__actions">
+          <!-- Reemplazá la ruta por la de tu flujo de compra real -->
+          <a [routerLink]="['/buyPad']" class="btn btn--primary btn--lg">Comprar ahora</a>
+          <a href="#top" class="btn btn--ghost btn--lg">Reservar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__brand"><span class="nav__logo">c</span>Phone</div>
+    <nav class="footer__links" aria-label="Enlaces del pie de página">
+      <a href="#beneficios">Beneficios</a>
+      <a href="#especificaciones">Especificaciones</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#comprar">Comprar</a>
+    </nav>
+    <p class="footer__copy">© 2026 cirOS. Todos los derechos reservados.</p>
+  </footer>
+</div>
